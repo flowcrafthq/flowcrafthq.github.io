@@ -2,7 +2,7 @@
 
 Target: Founders, Operations Directors, and Account Managers at small digital marketing, web design, and AI/automation agencies (2–25 employees) who need reliable remote overflow delivery.
 
-Replace `https://aminm1818-dev.github.io` with your deployed portfolio URL.
+Replace `https://flowcrafthq.github.io` with your deployed portfolio URL.
 
 ---
 
@@ -23,7 +23,7 @@ Core delivery:
 • Python Data Scraping & Interactive Excel/KPI Dashboards
 
 Test 3 live interactive demos directly in your browser:
-https://aminm1818-dev.github.io
+https://flowcrafthq.github.io
 
 • Fixed-scope milestones & 3–7 day turnaround
 • 100% source code ownership & clean white-label handoff
@@ -52,7 +52,7 @@ I partner with small agencies as a white-label developer for:
 • Fast, responsive landing pages (HTML/CSS/JS or WordPress)
 • Interactive Excel & RevOps KPI dashboards
 
-Here are 3 live demos you can click through anytime: https://aminm1818-dev.github.io
+Here are 3 live demos you can click through anytime: https://flowcrafthq.github.io
 
 No pitch—just putting myself on your radar next time client work spikes and you need fast, reliable delivery under your brand.
 ```

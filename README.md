@@ -1,4 +1,4 @@
-# Amin Mohammadzadeh — Global Freelance Portfolio
+# FlowCraft Studio — Global Freelance Portfolio
 
 Fast, zero-dependency, single-page English freelancer portfolio with 3 self-contained live interactive demos, ready for free static hosting on **GitHub Pages**, **Cloudflare Pages**, or **Vercel**.
 

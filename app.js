@@ -131,7 +131,7 @@
 
   function formatBrief(data) {
     return [
-      `Hi Amin,`,
+      `Hi FlowCraft Studio,`,
       ``,
       `I would like to discuss a new project.`,
       ``,

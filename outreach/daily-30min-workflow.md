@@ -65,4 +65,4 @@ If that looks good, let me know your preferred payment option and share any acce
 
 1. Count total sends vs. replies per platform (Reddit / X / LinkedIn).
 2. Double down on the **1 service angle** getting the highest reply rate.
-3. Update `https://aminm1818-dev.github.io` or demo copy if prospects ask the same question twice.
+3. Update `https://flowcrafthq.github.io` or demo copy if prospects ask the same question twice.

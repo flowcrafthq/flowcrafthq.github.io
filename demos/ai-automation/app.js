@@ -121,7 +121,7 @@ def run_lead_pipeline(input_csv: str, output_csv: str):
       `Happy to share a quick 2-minute walkthrough or prototype built around ${lead.company}'s stack. Open to taking a look this week?`,
       ``,
       `Best,`,
-      `Amin Mohammadzadeh`,
+      `FlowCraft Studio`,
     ].join("\n");
   }
 
