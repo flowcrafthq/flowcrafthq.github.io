@@ -2,6 +2,8 @@
 
 A lightweight, repeatable routine to consistently generate direct USD / USDT clients without burning hours scrolling.
 
+> **Targeting Rules:** Focus primarily on **international foreign clients & agencies** (US, UK, EU, Canada, Australia) paying in USD/EUR/USDT. If a prospect is Persian-speaking, always write the outreach message in **Persian**.
+
 ---
 
 ## 1. Time-Blocked 30-Minute Daily Routine
