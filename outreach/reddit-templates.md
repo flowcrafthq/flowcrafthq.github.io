@@ -26,6 +26,7 @@ Live Interactive Demos (test them right in your browser):
 • AI Automation & Python Pipeline Demo (LeadPulse AI): https://flowcrafthq.github.io/demos/ai-automation/
 • B2B SaaS Landing Page Demo (PulseFlow): https://flowcrafthq.github.io/demos/saas-landing/
 • Interactive RevOps / Excel Dashboard Demo (MetricGrid): https://flowcrafthq.github.io/demos/data-dashboard/
+• Algorithmic Forex Bot & Backtester Demo (TradeFlow FX): https://flowcrafthq.github.io/demos/forex-bot/
 
 Rates & Terms:
 • Fixed-scope projects starting from $250 (or $25/hr for smaller tasks/fixes)
@@ -105,7 +106,30 @@ Amin — amin.m1818@gmail.com
 
 ---
 
-## 5. Reddit Anti-Ban & Conversion Rules
+## 5. `[Hiring]` Reply / DM — Forex / Algorithmic Trading Bots (MT4/MT5, Python, TradingView)
+
+**Best for:** `r/forhire`, `r/algotrading`, `r/automation`
+
+```text
+Hi [Name / OP],
+
+Saw your post about [specific strategy / MT4 / MT5 / TradingView webhook task].
+
+At FlowCraft Studio we build clean, risk-managed trading bots for MT4/MT5 (MQL4/MQL5), Python, and TradingView webhooks—either automating your exact custom rules or adapting our tested in-house setups.
+
+Here's a live interactive backtesting & risk simulator demo (equity curve, EMA/risk sliders, Python MT5 & Pine Script v5 previews):
+https://flowcrafthq.github.io/demos/forex-bot/
+
+A couple quick questions so I can send a fixed quote:
+1. Which platform/broker are you executing on (MT4, MT5, TradingView webhook, or Python API)?
+2. Do you already have written entry/exit & risk rules, or want to start from a baseline setup?
+
+Happy to chat here or via email at amin.m1818@gmail.com (replies within 4 hours).
+```
+
+---
+
+## 6. Reddit Anti-Ban & Conversion Rules
 
 1. **Speed wins:** Reply to `[Hiring]` posts within the first 30–60 minutes whenever possible.
 2. **Never blindly copy-paste:** Always customize the first sentence with a specific detail from the OP's post.

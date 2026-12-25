@@ -23,6 +23,7 @@ A lightweight, repeatable routine to consistently generate direct USD / USDT cli
 - `site:reddit.com/r/automation (hiring OR freelancer OR "looking for" OR "need help")`
 - `site:reddit.com/r/n8n (hiring OR freelancer OR "paid" OR "looking for")`
 - `site:reddit.com/r/webdev "[Hiring]" ("landing page" OR frontend)`
+- `site:reddit.com/r/forhire OR site:reddit.com/r/algotrading ("[Hiring]" OR "looking for") (MT4 OR MT5 OR MQL5 OR "Pine Script" OR "trading bot")`
 
 *(Tip: Sort by **New** inside each subreddit to reply within the first hour.)*
 

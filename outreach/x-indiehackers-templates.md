@@ -18,11 +18,12 @@ https://flowcrafthq.github.io
 ```text
 I help lean teams replace manual ops with reliable systems.
 
-Don't take my word for it — test 3 live interactive demos right in your browser:
+Don't take my word for it — test 4 live interactive demos right in your browser:
 
 1. LeadPulse AI — 5-node n8n + Python + LLM lead enrichment pipeline
 2. PulseFlow — B2B SaaS landing page w/ live ROI calculator
 3. MetricGrid — Interactive RevOps & Excel KPI dashboard
+4. TradeFlow FX — Algorithmic Forex & MT5/Pine Script backtesting simulator
 
 Try them here: https://flowcrafthq.github.io
 
@@ -63,6 +64,17 @@ I built a lightweight interactive dashboard demo (live filters, charts, Excel CS
 https://flowcrafthq.github.io/demos/data-dashboard/
 
 Let me know if you'd like a custom version wired up to your data!
+```
+
+### D. Trading Bot / TradingView Webhook
+```text
+Hey [Name], saw your post about automating [MT5 / TradingView / Forex strategy].
+
+We build custom bots from your exact rules (or our tested in-house setups) with lot-size risk guardrails, drawdown limits, and Telegram alerts.
+
+Live backtesting simulator demo: https://flowcrafthq.github.io/demos/forex-bot/
+
+Happy to scope it fixed-price if you're looking to automate it.
 ```
 
 ---
