@@ -69,6 +69,7 @@
         </div>
 
         <div class="feature-tabs" role="tablist" aria-label="Product features">
+          <span class="ftab-indicator" id="ftabIndicator" aria-hidden="true"></span>
           <button class="ftab active" type="button" role="tab" aria-selected="true" data-ftab="builder">Workflow Builder</button>
           <button class="ftab" type="button" role="tab" aria-selected="false" data-ftab="triage">AI Triage</button>
           <button class="ftab" type="button" role="tab" aria-selected="false" data-ftab="alerts">Real-Time Alerts</button>
@@ -87,11 +88,33 @@
             </div>
             <div class="fvisual">
               <div class="wf-card">
-                <div class="wf-row"><span class="wf-badge blue">TRIGGER</span><strong>Stripe: Invoice Paid ($1,200+)</strong></div>
-                <div class="wf-line"></div>
-                <div class="wf-row"><span class="wf-badge green">ACTION</span><strong>Update HubSpot Deal &rarr; Closed Won</strong></div>
-                <div class="wf-line"></div>
-                <div class="wf-row"><span class="wf-badge violet">NOTIFY</span><strong>Post summary in #revenue-wins</strong></div>
+                <div class="wf-toolbar">
+                  <div class="wf-live-meta">
+                    <span class="live-dot" aria-hidden="true"></span>
+                    <span>Engine: <strong>Active</strong></span>
+                    <span class="wf-sep">&middot;</span>
+                    <span>Runs today: <strong id="wfRunCount">1,428</strong></span>
+                  </div>
+                  <button class="sim-btn" type="button" id="simWorkflowBtn">&#9654; Simulate Event</button>
+                </div>
+                <div class="wf-row" data-wf-step="1">
+                  <span class="wf-badge blue">TRIGGER</span>
+                  <strong>Stripe: Invoice Paid ($1,200+)</strong>
+                  <span class="wf-latency" data-wf-latency="1">Ready</span>
+                </div>
+                <div class="wf-line" data-wf-line="1"><span class="wf-packet" aria-hidden="true"></span></div>
+                <div class="wf-row" data-wf-step="2">
+                  <span class="wf-badge green">ACTION</span>
+                  <strong>Update HubSpot Deal &rarr; Closed Won</strong>
+                  <span class="wf-latency" data-wf-latency="2">Idle</span>
+                </div>
+                <div class="wf-line" data-wf-line="2"><span class="wf-packet" aria-hidden="true"></span></div>
+                <div class="wf-row" data-wf-step="3">
+                  <span class="wf-badge violet">NOTIFY</span>
+                  <strong>Post summary in #revenue-wins</strong>
+                  <span class="wf-latency" data-wf-latency="3">Idle</span>
+                </div>
+                <div class="wf-result-bar" id="wfResultBar">Click &ldquo;Simulate Event&rdquo; to watch a live invoice trigger flow through each node.</div>
               </div>
             </div>
           </div>
@@ -108,26 +131,48 @@
             </div>
             <div class="fvisual">
               <div class="wf-card">
-                <div class="triage-item">
-                  <div>
-                    <strong>Enterprise renewal question</strong>
-                    <span>Acme Corp &middot; $24,000 ARR</span>
+                <div class="wf-toolbar">
+                  <div class="wf-live-meta">
+                    <span class="live-dot" aria-hidden="true"></span>
+                    <span>Avg Latency: <strong id="triageLatency">480ms</strong></span>
                   </div>
-                  <span class="score high">94 / High</span>
+                  <button class="sim-btn" type="button" id="simTriageBtn">&#8635; Re-score Queue</button>
                 </div>
-                <div class="triage-item">
-                  <div>
-                    <strong>API rate limit inquiry</strong>
-                    <span>Northstar Labs &middot; $9,600 ARR</span>
+                <div class="triage-item" data-triage-idx="0">
+                  <div class="triage-main">
+                    <div class="triage-top">
+                      <div>
+                        <strong>Enterprise renewal question</strong>
+                        <span>Acme Corp &middot; $24,000 ARR</span>
+                      </div>
+                      <span class="score high" data-score-label><em class="score-num" data-score="94">94</em> / High</span>
+                    </div>
+                    <div class="conf-track"><div class="conf-fill high" data-score="94" style="width:94%"></div></div>
                   </div>
-                  <span class="score mid">78 / Med</span>
                 </div>
-                <div class="triage-item">
-                  <div>
-                    <strong>Billing PDF download request</strong>
-                    <span>BrightStudio &middot; $1,800 ARR</span>
+                <div class="triage-item" data-triage-idx="1">
+                  <div class="triage-main">
+                    <div class="triage-top">
+                      <div>
+                        <strong>API rate limit inquiry</strong>
+                        <span>Northstar Labs &middot; $9,600 ARR</span>
+                      </div>
+                      <span class="score mid" data-score-label><em class="score-num" data-score="78">78</em> / Med</span>
+                    </div>
+                    <div class="conf-track"><div class="conf-fill mid" data-score="78" style="width:78%"></div></div>
                   </div>
-                  <span class="score low">Auto-reply</span>
+                </div>
+                <div class="triage-item" data-triage-idx="2">
+                  <div class="triage-main">
+                    <div class="triage-top">
+                      <div>
+                        <strong>Billing PDF download request</strong>
+                        <span>BrightStudio &middot; $1,800 ARR</span>
+                      </div>
+                      <span class="score low" data-score-label><em class="score-num" data-score="61">61</em> / Auto-reply</span>
+                    </div>
+                    <div class="conf-track"><div class="conf-fill low" data-score="61" style="width:61%"></div></div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -145,13 +190,29 @@
             </div>
             <div class="fvisual">
               <div class="wf-card">
-                <div class="alert-box warn">
-                  <strong>Webhook Latency Spike</strong>
-                  <span>p95 rose to 1.8s on checkout-sync &middot; Auto-retried 14/14 events</span>
+                <div class="wf-toolbar">
+                  <div class="wf-live-meta">
+                    <span class="live-dot" aria-hidden="true"></span>
+                    <span>System Health: <strong class="health-ok">99.98%</strong></span>
+                  </div>
+                  <button class="sim-btn" type="button" id="simAlertBtn">&#9889; Trigger Test Alert</button>
                 </div>
-                <div class="alert-box ok">
-                  <strong>Daily Digest Sent &middot; 09:00 UTC</strong>
-                  <span>+12% trial activations, 0 failed renewals, 41 hrs automated</span>
+                <div class="sparkline-wrap">
+                  <div class="sparkline-head">
+                    <span>Webhook p95 Latency (live)</span>
+                    <strong id="sparkLatencyVal">214ms</strong>
+                  </div>
+                  <svg id="alertSparkline" viewBox="0 0 360 56" role="img" aria-label="Live webhook latency sparkline"></svg>
+                </div>
+                <div class="alert-feed" id="alertFeed">
+                  <div class="alert-box warn">
+                    <strong>Webhook Latency Spike</strong>
+                    <span>p95 rose to 1.8s on checkout-sync &middot; Auto-retried 14/14 events</span>
+                  </div>
+                  <div class="alert-box ok">
+                    <strong>Daily Digest Sent &middot; 09:00 UTC</strong>
+                    <span>+12% trial activations, 0 failed renewals, 41 hrs automated</span>
+                  </div>
                 </div>
               </div>
             </div>
