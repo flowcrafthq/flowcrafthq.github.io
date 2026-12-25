@@ -633,7 +633,7 @@ button, input, select, textarea {
 
 .demos-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 22px;
 }
 
@@ -791,6 +791,16 @@ button, input, select, textarea {
 
 .thumb-data .thumb-body {
   background: radial-gradient(circle at 85% 85%, rgba(16, 185, 129, 0.16), transparent 60%);
+}
+
+.thumb-fx .thumb-body {
+  background: radial-gradient(circle at 85% 20%, rgba(16, 185, 129, 0.2), transparent 60%);
+}
+
+.thumb-fx-svg {
+  width: 100%;
+  height: 46px;
+  display: block;
 }
 
 .thumb-kpis {

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TradeFlow FX — Algorithmic Forex Backtesting Simulator (Live Demo)</title>
+  <meta name="description" content="Interactive algorithmic Forex trading &amp; risk backtesting simulator with pure-SVG equity curve, EMA crossover controls, trade log CSV export, and Python MT5 / Pine Script v5 code previews." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070b14'/%3E%3Cpath d='M12 44 L24 34 L34 38 L52 18' fill='none' stroke='%2310b981' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css?v=1" />
+</head>
+<body>
+  <div class="demo-banner">
+    <div class="container banner-inner">
+      <a href="../../index.html#demos" class="back-link">&larr; Back to FlowCraft Studio</a>
+      <span class="banner-note">Interactive Demo 4 &middot; Algorithmic Trading &amp; Backtesting</span>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-mark">TF</span>
+        <span>TradeFlow <strong>FX</strong></span>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn btn-secondary btn-sm" type="button" id="exportLogBtn">Export Trade Log CSV</button>
+        <button class="btn btn-primary btn-sm" type="button" id="runBacktestBtn">&#9654; Run Backtest</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-wrap">
+    <section class="intro">
+      <div class="disclaimer-pill">Strategy Backtesting Simulator &middot; Demo Data Only (Not Financial Advice)</div>
+      <h1>Test EMA crossover &amp; position-sizing logic before deploying live.</h1>
+      <p>Adjust pair, timeframe, moving averages, and risk parameters below to simulate an automated MetaTrader 5 / TradingView webhook strategy across 32 sample trades.</p>
+    </section>
+
+    <!-- Controls -->
+    <section class="panel controls-panel">
+      <div class="controls-grid">
+        <div class="ctrl-group">
+          <label for="pairSelect">Instrument</label>
+          <select id="pairSelect">
+            <option value="EUR/USD">EUR/USD</option>
+            <option value="GBP/USD">GBP/USD</option>
+            <option value="XAU/USD">XAU/USD (Gold)</option>
+          </select>
+        </div>
+        <div class="ctrl-group">
+          <label for="tfSelect">Timeframe</label>
+          <select id="tfSelect">
+            <option value="M15">M15</option>
+            <option value="H1" selected>H1</option>
+            <option value="H4">H4</option>
+          </select>
+        </div>
+        <div class="ctrl-group slider">
+          <div class="slider-top"><label for="fastEma">Fast EMA</label><strong id="fastEmaVal">12</strong></div>
+          <input type="range" id="fastEma" min="5" max="30" value="12" />
+        </div>
+        <div class="ctrl-group slider">
+          <div class="slider-top"><label for="slowEma">Slow EMA</label><strong id="slowEmaVal">48</strong></div>
+          <input type="range" id="slowEma" min="20" max="100" value="48" />
+        </div>
+        <div class="ctrl-group slider">
+          <div class="slider-top"><label for="riskPct">Risk / Trade</label><strong id="riskPctVal">1.0%</strong></div>
+          <input type="range" id="riskPct" min="0.5" max="3.0" step="0.5" value="1.0" />
+        </div>
+        <div class="ctrl-group slider">
+          <div class="slider-top"><label for="rrRatio">Reward : Risk</label><strong id="rrRatioVal">1 : 2.0</strong></div>
+          <input type="range" id="rrRatio" min="1.5" max="3.5" step="0.5" value="2.0" />
+        </div>
+      </div>
+    </section>
+
+    <!-- KPI Cards -->
+    <section class="kpi-grid" aria-label="Backtest metrics">
+      <article class="kpi-card">
+        <span class="kpi-label">Net Return &amp; Final Equity</span>
+        <strong class="kpi-value emerald" id="kpiReturn">+0.0%</strong>
+        <span class="kpi-sub" id="kpiEquity">Start $10,000 &rarr; $10,000</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Win Rate</span>
+        <strong class="kpi-value" id="kpiWinRate">0.0%</strong>
+        <span class="kpi-sub" id="kpiWinLoss">0W / 0L trades</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Profit Factor</span>
+        <strong class="kpi-value cyan" id="kpiPF">0.00</strong>
+        <span class="kpi-sub">Gross Profit / Gross Loss</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Max Drawdown</span>
+        <strong class="kpi-value rose" id="kpiDD">0.0%</strong>
+        <span class="kpi-sub">Peak-to-trough equity dip</span>
+      </article>
+    </section>
+
+    <!-- Equity Curve -->
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Simulated Equity Curve (Start: $10,000)</h2>
+        <span class="curve-meta" id="curveMeta">EUR/USD &middot; H1 &middot; EMA 12 / 48</span>
+      </div>
+      <div class="chart-wrap">
+        <svg id="equityChart" viewBox="0 0 760 240" role="img" aria-label="Simulated strategy equity curve"></svg>
+        <div class="eq-tooltip" id="eqTooltip" hidden></div>
+      </div>
+    </section>
+
+    <!-- Output Tabs -->
+    <section class="panel">
+      <div class="panel-head">
+        <div class="out-tabs" role="tablist" aria-label="Backtest outputs">
+          <button class="out-tab active" type="button" role="tab" aria-selected="true" data-otab="log">Simulated Trade Log</button>
+          <button class="out-tab" type="button" role="tab" aria-selected="false" data-otab="python">Python (MT5) Bot</button>
+          <button class="out-tab" type="button" role="tab" aria-selected="false" data-otab="pine">Pine Script v5</button>
+        </div>
+        <button class="btn btn-secondary btn-sm" type="button" id="copyCodeBtn" hidden>Copy Code</button>
+      </div>
+
+      <div class="out-panel active" data-opanel="log">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Pair</th>
+                <th>Side</th>
+                <th>Entry</th>
+                <th>Exit</th>
+                <th>R Multiple</th>
+                <th>P&amp;L (USD)</th>
+                <th>Balance</th>
+              </tr>
+            </thead>
+            <tbody id="tradeTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="out-panel" data-opanel="python">
+        <pre class="code-view" id="pythonCode"></pre>
+      </div>
+
+      <div class="out-panel" data-opanel="pine">
+        <pre class="code-view" id="pineCode"></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>TradeFlow FX &mdash; Algorithmic Backtesting Demo by FlowCraft Studio</span>
+      <a href="../../index.html#demos">Return to Portfolio</a>
+    </div>
+  </footer>
+
+  <script src="./app.js?v=1"></script>
+</body>
+</html>
