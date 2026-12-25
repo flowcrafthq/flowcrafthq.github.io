@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LeadPulse AI — Automation &amp; Python Pipeline Showcase (Live Demo)</title>
+  <meta name="description" content="Interactive simulator of an n8n + Python + LLM lead enrichment, deduplication, scoring, and personalized outreach pipeline." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080d18'/%3E%3Ccircle cx='20' cy='32' r='6' fill='%2306b6d4'/%3E%3Ccircle cx='44' cy='20' r='6' fill='%2310b981'/%3E%3Ccircle cx='44' cy='44' r='6' fill='%2338bdf8'/%3E%3Cpath d='M26 29 L38 23 M26 35 L38 41' stroke='%2394a3b8' stroke-width='3'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="demo-banner">
+    <div class="container banner-inner">
+      <a href="../../index.html#demos" class="back-link">&larr; Back to Amin&rsquo;s Portfolio</a>
+      <span class="banner-note">Interactive Demo 2 &middot; AI Automation &amp; Python Pipeline</span>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>LeadPulse <strong>AI</strong></span>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn btn-secondary btn-sm" type="button" id="exportCsvBtn" disabled>Export Cleaned CSV</button>
+        <button class="btn btn-primary btn-sm" type="button" id="runPipelineBtn">&#9654; Run Pipeline</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-wrap">
+    <section class="intro">
+      <h1>Turn messy raw leads into scored, outreach-ready records.</h1>
+      <p>Pick a sample dataset (or edit the CSV lines below), then click <strong>Run Pipeline</strong> to watch the 5-node Python + n8n + LLM workflow execute step by step.</p>
+    </section>
+
+    <!-- Input Panel -->
+    <section class="panel">
+      <div class="panel-head">
+        <h2>1. Raw Input Dataset</h2>
+        <div class="preset-btns">
+          <button class="preset-btn active" type="button" data-preset="saas">B2B SaaS Founders</button>
+          <button class="preset-btn" type="button" data-preset="ecom">E-Commerce Agencies</button>
+        </div>
+      </div>
+      <label class="sr-only" for="rawInput">Raw CSV leads input</label>
+      <textarea id="rawInput" rows="7" spellcheck="false"></textarea>
+      <p class="hint">Format: <code>Name, Email, Company, Role, Signal</code> (duplicates, uppercase emails, and whitespace are automatically cleaned by Node 02).</p>
+    </section>
+
+    <!-- Visual 5-Node Pipeline -->
+    <section class="panel">
+      <div class="panel-head">
+        <h2>2. Live 5-Node Workflow</h2>
+        <span class="run-status" id="runStatus">Status: Ready</span>
+      </div>
+      <div class="pipeline-grid" id="pipelineGrid">
+        <div class="p-node" data-step="1">
+          <div class="p-node-top"><span class="p-num">01</span><span class="p-badge">Idle</span></div>
+          <h3>Ingest &amp; Parse</h3>
+          <p>Read CSV rows &amp; validate column schema.</p>
+        </div>
+        <div class="p-node" data-step="2">
+          <div class="p-node-top"><span class="p-num">02</span><span class="p-badge">Idle</span></div>
+          <h3>Python Dedupe</h3>
+          <p>Lowercase emails, trim spaces, drop dupes.</p>
+        </div>
+        <div class="p-node" data-step="3">
+          <div class="p-node-top"><span class="p-num">03</span><span class="p-badge">Idle</span></div>
+          <h3>AI ICP Scoring</h3>
+          <p>Score buyer intent &amp; assign priority tier.</p>
+        </div>
+        <div class="p-node" data-step="4">
+          <div class="p-node-top"><span class="p-num">04</span><span class="p-badge">Idle</span></div>
+          <h3>Outreach Draft</h3>
+          <p>Generate tailored cold email per lead.</p>
+        </div>
+        <div class="p-node" data-step="5">
+          <div class="p-node-top"><span class="p-num">05</span><span class="p-badge">Idle</span></div>
+          <h3>CRM Export</h3>
+          <p>Prepare webhook payload &amp; CSV download.</p>
+        </div>
+      </div>
+
+      <div class="console-box" id="consoleBox" aria-live="polite">
+        <div class="log-line muted">[ready] Click "Run Pipeline" to execute simulation...</div>
+      </div>
+    </section>
+
+    <!-- Output Tabs -->
+    <section class="panel">
+      <div class="panel-head">
+        <div class="out-tabs" role="tablist" aria-label="Pipeline output views">
+          <button class="out-tab active" type="button" role="tab" aria-selected="true" data-otab="leads">Enriched Leads Table</button>
+          <button class="out-tab" type="button" role="tab" aria-selected="false" data-otab="python">Python Script</button>
+          <button class="out-tab" type="button" role="tab" aria-selected="false" data-otab="n8n">n8n Workflow JSON</button>
+        </div>
+        <button class="btn btn-secondary btn-sm" type="button" id="copyCodeBtn" hidden>Copy Code</button>
+      </div>
+
+      <div class="out-panel active" data-opanel="leads">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Lead</th>
+                <th>Cleaned Email</th>
+                <th>Company &amp; Role</th>
+                <th>ICP Score</th>
+                <th>Priority</th>
+                <th>AI Draft</th>
+              </tr>
+            </thead>
+            <tbody id="leadsTbody">
+              <tr><td colspan="6" class="empty-cell">Run the pipeline to inspect enriched leads and AI-drafted emails.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="draft-viewer" id="draftViewer" hidden>
+          <div class="draft-head">
+            <strong id="draftTitle">AI-Drafted Email Preview</strong>
+            <button class="btn btn-secondary btn-sm" type="button" id="closeDraftBtn">Close</button>
+          </div>
+          <pre id="draftBody"></pre>
+        </div>
+      </div>
+
+      <div class="out-panel" data-opanel="python">
+        <pre class="code-view" id="pythonCode"></pre>
+      </div>
+
+      <div class="out-panel" data-opanel="n8n">
+        <pre class="code-view" id="n8nCode"></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>LeadPulse AI &mdash; Interactive Automation Demo by Amin Mohammadzadeh</span>
+      <a href="../../index.html#demos">Return to Portfolio</a>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>

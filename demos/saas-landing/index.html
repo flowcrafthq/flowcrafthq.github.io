@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PulseFlow — Automated Operations for Modern SaaS Teams (Live Demo)</title>
+  <meta name="description" content="Interactive B2B SaaS landing page demo featuring dynamic feature tabs, a live ROI calculator, pricing toggle, and booking modal." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1120'/%3E%3Cpath d='M16 38 L28 24 L36 34 L48 18' fill='none' stroke='%2338bdf8' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Portfolio Demo Bar -->
+  <div class="demo-banner">
+    <div class="container banner-inner">
+      <a href="../../index.html#demos" class="back-link">&larr; Back to Amin&rsquo;s Portfolio</a>
+      <span class="banner-note">Interactive Demo 1 &middot; B2B SaaS Landing Page</span>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-icon" aria-hidden="true">&#9889;</span>
+        <span>Pulse<strong>Flow</strong></span>
+      </a>
+      <nav class="nav-links" aria-label="PulseFlow navigation">
+        <a href="#features">Features</a>
+        <a href="#roi">ROI Calculator</a>
+        <a href="#pricing">Pricing</a>
+      </nav>
+      <div class="nav-cta">
+        <button class="btn btn-primary btn-sm" type="button" data-open-modal>Book a Demo</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <span class="pill">New &middot; AI Workflow Engine v2.4</span>
+        <h1>Stop losing hours to manual SaaS ops &amp; spreadsheets.</h1>
+        <p class="lead">
+          PulseFlow connects billing, CRM, support, and Slack into reliable automated pipelines—so lean teams scale faster without extra headcount.
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-primary btn-lg" type="button" data-open-modal>Start Free 14-Day Trial</button>
+          <a href="#roi" class="btn btn-ghost btn-lg">Calculate Your ROI</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>18 hrs</strong><span>Saved / week per team</span></div>
+          <div><strong>99.98%</strong><span>Workflow uptime SLA</span></div>
+          <div><strong>4 min</strong><span>Average setup time</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feature Tabs -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Platform</span>
+          <h2>One calm workspace for every operational trigger</h2>
+          <p>Switch tabs below to preview how PulseFlow handles routing, AI triage, and instant alerts.</p>
+        </div>
+
+        <div class="feature-tabs" role="tablist" aria-label="Product features">
+          <button class="ftab active" type="button" role="tab" aria-selected="true" data-ftab="builder">Workflow Builder</button>
+          <button class="ftab" type="button" role="tab" aria-selected="false" data-ftab="triage">AI Triage</button>
+          <button class="ftab" type="button" role="tab" aria-selected="false" data-ftab="alerts">Real-Time Alerts</button>
+        </div>
+
+        <div class="feature-stage">
+          <div class="fpanel active" data-fpanel="builder">
+            <div class="fcopy">
+              <h3>Visual triggers with zero brittle glue code</h3>
+              <p>Connect Stripe, HubSpot, Notion, and Slack with built-in retries, conditional branching, and versioned snapshots.</p>
+              <ul>
+                <li>Drag-free keyboard-friendly rule builder</li>
+                <li>Automatic webhook retry &amp; dead-letter queue</li>
+                <li>One-click rollback for every workflow change</li>
+              </ul>
+            </div>
+            <div class="fvisual">
+              <div class="wf-card">
+                <div class="wf-row"><span class="wf-badge blue">TRIGGER</span><strong>Stripe: Invoice Paid ($1,200+)</strong></div>
+                <div class="wf-line"></div>
+                <div class="wf-row"><span class="wf-badge green">ACTION</span><strong>Update HubSpot Deal &rarr; Closed Won</strong></div>
+                <div class="wf-line"></div>
+                <div class="wf-row"><span class="wf-badge violet">NOTIFY</span><strong>Post summary in #revenue-wins</strong></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="fpanel" data-fpanel="triage">
+            <div class="fcopy">
+              <h3>Classify tickets &amp; leads in under 700ms</h3>
+              <p>Score urgency, detect churn signals, and route high-value accounts straight to your senior team before they wait.</p>
+              <ul>
+                <li>Custom ICP &amp; sentiment scoring prompts</li>
+                <li>Auto-drafted reply suggestions in Slack</li>
+                <li>Full audit log for every AI decision</li>
+              </ul>
+            </div>
+            <div class="fvisual">
+              <div class="wf-card">
+                <div class="triage-item">
+                  <div>
+                    <strong>Enterprise renewal question</strong>
+                    <span>Acme Corp &middot; $24,000 ARR</span>
+                  </div>
+                  <span class="score high">94 / High</span>
+                </div>
+                <div class="triage-item">
+                  <div>
+                    <strong>API rate limit inquiry</strong>
+                    <span>Northstar Labs &middot; $9,600 ARR</span>
+                  </div>
+                  <span class="score mid">78 / Med</span>
+                </div>
+                <div class="triage-item">
+                  <div>
+                    <strong>Billing PDF download request</strong>
+                    <span>BrightStudio &middot; $1,800 ARR</span>
+                  </div>
+                  <span class="score low">Auto-reply</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="fpanel" data-fpanel="alerts">
+            <div class="fcopy">
+              <h3>Catch anomalies before customers notice</h3>
+              <p>Get structured Slack or email digests whenever conversion drops, webhooks spike, or onboarding stalls.</p>
+              <ul>
+                <li>Smart thresholds that suppress alert fatigue</li>
+                <li>Daily morning executive KPI digest</li>
+                <li>Direct links to the affected customer record</li>
+              </ul>
+            </div>
+            <div class="fvisual">
+              <div class="wf-card">
+                <div class="alert-box warn">
+                  <strong>Webhook Latency Spike</strong>
+                  <span>p95 rose to 1.8s on checkout-sync &middot; Auto-retried 14/14 events</span>
+                </div>
+                <div class="alert-box ok">
+                  <strong>Daily Digest Sent &middot; 09:00 UTC</strong>
+                  <span>+12% trial activations, 0 failed renewals, 41 hrs automated</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROI Calculator -->
+    <section class="section section-tint" id="roi">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">ROI Calculator</span>
+          <h2>Estimate how much time &amp; budget you save</h2>
+          <p>Adjust the sliders to model your team&rsquo;s weekly automation impact.</p>
+        </div>
+
+        <div class="roi-grid">
+          <div class="roi-controls">
+            <div class="slider-group">
+              <div class="slider-label">
+                <label for="teamSize">Team Members</label>
+                <strong id="teamSizeVal">6 people</strong>
+              </div>
+              <input type="range" id="teamSize" min="1" max="50" value="6" />
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label">
+                <label for="hoursPerWeek">Manual Hours / Person / Week</label>
+                <strong id="hoursPerWeekVal">5 hrs</strong>
+              </div>
+              <input type="range" id="hoursPerWeek" min="1" max="20" value="5" />
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label">
+                <label for="hourlyRate">Blended Hourly Cost</label>
+                <strong id="hourlyRateVal">$45 / hr</strong>
+              </div>
+              <input type="range" id="hourlyRate" min="15" max="150" step="5" value="45" />
+            </div>
+
+            <p class="roi-note">Model assumes a conservative <strong>70%</strong> reduction in repetitive operational tasks.</p>
+          </div>
+
+          <div class="roi-results">
+            <div class="roi-card featured">
+              <span>Estimated Annual Savings</span>
+              <strong id="annualSavings">$49,140</strong>
+            </div>
+            <div class="roi-card-row">
+              <div class="roi-card">
+                <span>Hours Saved / Month</span>
+                <strong id="monthlyHours">91 hrs</strong>
+              </div>
+              <div class="roi-card">
+                <span>Est. Payback Period</span>
+                <strong id="paybackPeriod">6 days</strong>
+              </div>
+            </div>
+            <button class="btn btn-primary" type="button" data-open-modal>Lock In Your Savings</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="section-head center">
+          <span class="eyebrow">Pricing</span>
+          <h2>Simple, predictable plans</h2>
+          <div class="billing-toggle" role="group" aria-label="Billing frequency">
+            <button class="bill-btn active" type="button" data-billing="monthly">Monthly</button>
+            <button class="bill-btn" type="button" data-billing="annual">Annual <span class="save-badge">Save 20%</span></button>
+          </div>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="price-card">
+            <h3>Starter</h3>
+            <p class="price-desc">For solo founders automating core ops.</p>
+            <div class="price-amount">$<span data-monthly="49" data-annual="39">49</span><em>/mo</em></div>
+            <ul>
+              <li>Up to 5,000 workflow runs/mo</li>
+              <li>10 active automations</li>
+              <li>Email &amp; Slack alerts</li>
+            </ul>
+            <button class="btn btn-ghost full" type="button" data-open-modal>Choose Starter</button>
+          </article>
+
+          <article class="price-card popular">
+            <span class="pop-badge">Most Popular</span>
+            <h3>Growth</h3>
+            <p class="price-desc">For scaling SaaS &amp; agency teams.</p>
+            <div class="price-amount">$<span data-monthly="149" data-annual="119">149</span><em>/mo</em></div>
+            <ul>
+              <li>Up to 50,000 workflow runs/mo</li>
+              <li>Unlimited automations</li>
+              <li>AI Triage &amp; priority webhooks</li>
+              <li>Dedicated onboarding session</li>
+            </ul>
+            <button class="btn btn-primary full" type="button" data-open-modal>Start Free Trial</button>
+          </article>
+
+          <article class="price-card">
+            <h3>Scale</h3>
+            <p class="price-desc">For high-volume multi-region ops.</p>
+            <div class="price-amount">$<span data-monthly="349" data-annual="279">349</span><em>/mo</em></div>
+            <ul>
+              <li>250,000+ workflow runs/mo</li>
+              <li>SSO, audit logs &amp; SLA</li>
+              <li>Custom Python webhook nodes</li>
+            </ul>
+            <button class="btn btn-ghost full" type="button" data-open-modal>Contact Sales</button>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>PulseFlow &mdash; Interactive SaaS Demo built by Amin Mohammadzadeh</span>
+      <a href="../../index.html#demos">Return to Portfolio</a>
+    </div>
+  </footer>
+
+  <!-- Booking Modal -->
+  <div class="modal-backdrop" id="demoModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" type="button" id="closeModal" aria-label="Close modal">&times;</button>
+      <div id="modalFormWrap">
+        <h3 id="modalTitle">Book a 15-min PulseFlow Walkthrough</h3>
+        <p>Demo mode: submit the form to preview the interactive confirmation state.</p>
+        <form id="bookForm">
+          <div class="field">
+            <label for="leadName">Full Name</label>
+            <input type="text" id="leadName" required placeholder="Jamie Carter" />
+          </div>
+          <div class="field">
+            <label for="leadEmail">Work Email</label>
+            <input type="email" id="leadEmail" required placeholder="jamie@acme.io" />
+          </div>
+          <div class="field">
+            <label for="leadCompany">Company</label>
+            <input type="text" id="leadCompany" placeholder="Acme SaaS" />
+          </div>
+          <button type="submit" class="btn btn-primary full">Confirm Walkthrough</button>
+        </form>
+      </div>
+      <div id="modalSuccess" class="modal-success" hidden>
+        <div class="success-icon">&#10003;</div>
+        <h3>Walkthrough Requested!</h3>
+        <p id="successMsg">We&rsquo;ll send a calendar invite shortly.</p>
+        <button type="button" class="btn btn-ghost" id="doneModalBtn">Back to Demo</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

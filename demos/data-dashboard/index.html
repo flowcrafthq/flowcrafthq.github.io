@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MetricGrid — RevOps &amp; Excel Data Dashboard (Live Demo)</title>
+  <meta name="description" content="Interactive Excel &amp; RevOps KPI dashboard with live filters, pure-SVG revenue and channel charts, searchable sortable table, and CSV export." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080d16'/%3E%3Crect x='14' y='34' width='9' height='16' rx='2' fill='%2306b6d4'/%3E%3Crect x='27' y='24' width='9' height='26' rx='2' fill='%2310b981'/%3E%3Crect x='40' y='14' width='9' height='36' rx='2' fill='%2334d399'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="demo-banner">
+    <div class="container banner-inner">
+      <a href="../../index.html#demos" class="back-link">&larr; Back to Amin&rsquo;s Portfolio</a>
+      <span class="banner-note">Interactive Demo 3 &middot; Excel / RevOps KPI Dashboard</span>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-mark">MG</span>
+        <span>Metric<strong>Grid</strong> <em class="brand-sub">RevOps</em></span>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn btn-secondary btn-sm" type="button" id="resetFiltersBtn">Reset Filters</button>
+        <button class="btn btn-primary btn-sm" type="button" id="exportCsvBtn">Export Filtered CSV</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-wrap">
+    <!-- Filters -->
+    <section class="filters-bar" aria-label="Dashboard filters">
+      <div class="filter-group">
+        <label for="quarterFilter">Quarter</label>
+        <select id="quarterFilter">
+          <option value="all">All Year (2026)</option>
+          <option value="Q1">Q1 (Jan&ndash;Mar)</option>
+          <option value="Q2">Q2 (Apr&ndash;Jun)</option>
+          <option value="Q3">Q3 (Jul&ndash;Sep)</option>
+          <option value="Q4">Q4 (Oct&ndash;Dec)</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="regionFilter">Region</label>
+        <select id="regionFilter">
+          <option value="all">All Regions</option>
+          <option value="North America">North America</option>
+          <option value="Europe">Europe</option>
+          <option value="APAC">APAC</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="channelFilter">Channel</label>
+        <select id="channelFilter">
+          <option value="all">All Channels</option>
+          <option value="Organic">Organic</option>
+          <option value="Paid Ads">Paid Ads</option>
+          <option value="Outbound">Outbound</option>
+          <option value="Partners">Partners</option>
+        </select>
+      </div>
+
+      <div class="filter-summary" id="filterSummary">Showing 24 deals</div>
+    </section>
+
+    <!-- KPI Cards -->
+    <section class="kpi-grid" aria-label="Key performance indicators">
+      <article class="kpi-card">
+        <span class="kpi-label">Total Revenue</span>
+        <strong class="kpi-value" id="kpiRevenue">$0</strong>
+        <span class="kpi-delta positive" id="kpiRevDelta">+18.4% vs target</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Net Profit Margin</span>
+        <strong class="kpi-value" id="kpiMargin">0%</strong>
+        <span class="kpi-delta positive" id="kpiMarginDelta">Healthy margin</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Conversion Rate</span>
+        <strong class="kpi-value" id="kpiConv">0%</strong>
+        <span class="kpi-delta" id="kpiConvDelta">Weighted avg</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Avg Deal Size</span>
+        <strong class="kpi-value" id="kpiDeal">$0</strong>
+        <span class="kpi-delta" id="kpiDealCount">0 closed deals</span>
+      </article>
+    </section>
+
+    <!-- Charts -->
+    <section class="charts-grid">
+      <article class="panel chart-panel">
+        <div class="panel-head">
+          <h2>Monthly Revenue &amp; Profit Trend</h2>
+          <div class="legend">
+            <span><i class="swatch rev"></i>Revenue</span>
+            <span><i class="swatch prof"></i>Profit</span>
+          </div>
+        </div>
+        <div class="svg-wrap" id="trendChartWrap">
+          <svg id="trendChart" viewBox="0 0 640 240" role="img" aria-label="Monthly revenue and profit bar chart"></svg>
+          <div class="chart-tooltip" id="chartTooltip" hidden></div>
+        </div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head">
+          <h2>Revenue by Channel</h2>
+          <span class="panel-note">Share of filtered total</span>
+        </div>
+        <div class="channel-list" id="channelChart"></div>
+      </article>
+    </section>
+
+    <!-- Data Table -->
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Closed Deals Ledger</h2>
+        <input type="search" id="searchInput" class="search-input" placeholder="Search client, region, or channel..." aria-label="Search deals" />
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Client</th>
+              <th>Quarter</th>
+              <th>Region</th>
+              <th>Channel</th>
+              <th><button type="button" class="sort-btn" data-sort="revenue">Revenue <span id="sort-revenue">&#8597;</span></button></th>
+              <th><button type="button" class="sort-btn" data-sort="margin">Margin <span id="sort-margin">&#8597;</span></button></th>
+              <th><button type="button" class="sort-btn" data-sort="date">Close Date <span id="sort-date">&#8595;</span></button></th>
+            </tr>
+          </thead>
+          <tbody id="dealsTbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>MetricGrid &mdash; Interactive RevOps Dashboard Demo by Amin Mohammadzadeh</span>
+      <a href="../../index.html#demos">Return to Portfolio</a>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
