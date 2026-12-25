@@ -1,7 +1,7 @@
-# Reddit Outreach Templates
+﻿# Reddit Outreach Templates
 
 Use these templates on `r/forhire`, `r/automation`, `r/n8n`, and `r/webdev`.
-Replace `[PORTFOLIO_URL]` with your deployed GitHub Pages / Cloudflare Pages / Vercel URL before sending.
+Replace `https://aminm1818-dev.github.io` with your deployed GitHub Pages / Cloudflare Pages / Vercel URL before sending.
 
 ---
 
@@ -22,10 +22,10 @@ What I build:
 • Python Data Scraping & Excel/KPI Dashboards — Data cleaning, deduplication, automated reporting
 
 Live Interactive Demos (test them right in your browser):
-• Portfolio: [PORTFOLIO_URL]
-• AI Automation & Python Pipeline Demo (LeadPulse AI): [PORTFOLIO_URL]/demos/ai-automation/
-• B2B SaaS Landing Page Demo (PulseFlow): [PORTFOLIO_URL]/demos/saas-landing/
-• Interactive RevOps / Excel Dashboard Demo (MetricGrid): [PORTFOLIO_URL]/demos/data-dashboard/
+• Portfolio: https://aminm1818-dev.github.io
+• AI Automation & Python Pipeline Demo (LeadPulse AI): https://aminm1818-dev.github.io/demos/ai-automation/
+• B2B SaaS Landing Page Demo (PulseFlow): https://aminm1818-dev.github.io/demos/saas-landing/
+• Interactive RevOps / Excel Dashboard Demo (MetricGrid): https://aminm1818-dev.github.io/demos/data-dashboard/
 
 Rates & Terms:
 • Fixed-scope projects starting from $250 (or $25/hr for smaller tasks/fixes)
@@ -50,7 +50,7 @@ Saw your post about [specific task they mentioned, e.g. syncing Typeform leads i
 I build lightweight Python + n8n workflows specifically for this kind of bottleneck—clean error handling, zero bloated glue, and full ownership of the scripts/JSON when we're done.
 
 Here's a live interactive simulator I built showing a 5-node lead enrichment & outreach pipeline (you can run it in-browser and inspect the Python + n8n JSON):
-[PORTFOLIO_URL]/demos/ai-automation/
+https://aminm1818-dev.github.io/demos/ai-automation/
 
 A couple quick questions so I can give you a fixed quote:
 1. Where is the data coming from and where does it need to end up?
@@ -73,7 +73,7 @@ Read your brief for [specific page/product they're building].
 I specialize in fast, responsive landing pages designed to build trust and convert—clean HTML/CSS/JS or WordPress/WooCommerce, zero unnecessary bloat, and mobile-first layout.
 
 Here's a live B2B SaaS landing page demo with interactive feature tabs, ROI calculator, pricing toggle, and booking modal:
-[PORTFOLIO_URL]/demos/saas-landing/
+https://aminm1818-dev.github.io/demos/saas-landing/
 
 Typical delivery for a single-page site like this is 3–5 days with fixed milestone pricing. If you share your rough outline or reference site, I can reply with a clear scope and timeline within 24 hours.
 
@@ -95,7 +95,7 @@ I saw you need help with [specific data/scraping/reporting problem].
 I build automated Python/pandas pipelines that clean messy CSV/Excel data and turn recurring reports into interactive dashboards so you don't have to do manual spreadsheet updates every week.
 
 Here's a live RevOps/Excel KPI dashboard demo (live filters, SVG charts, sortable table, and Excel-ready CSV export):
-[PORTFOLIO_URL]/demos/data-dashboard/
+https://aminm1818-dev.github.io/demos/data-dashboard/
 
 If you share a quick sample of your input columns or the metrics you want to track, I can confirm a fixed quote and turnaround (usually 3–7 days).
 

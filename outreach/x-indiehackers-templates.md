@@ -1,6 +1,6 @@
-# X (Twitter) & Indie Hackers Outreach Templates
+﻿# X (Twitter) & Indie Hackers Outreach Templates
 
-Replace `[PORTFOLIO_URL]` with your deployed portfolio URL.
+Replace `https://aminm1818-dev.github.io` with your deployed portfolio URL.
 
 ---
 
@@ -11,7 +11,7 @@ Replace `[PORTFOLIO_URL]` with your deployed portfolio URL.
 I build AI automations (n8n + Python), fast landing pages & live KPI dashboards for founders & agencies.
 Fixed-scope · USD/USDT
 Demos ↓
-[PORTFOLIO_URL]
+https://aminm1818-dev.github.io
 ```
 
 **Pinned Post:**
@@ -24,7 +24,7 @@ Don't take my word for it — test 3 live interactive demos right in your browse
 2. PulseFlow — B2B SaaS landing page w/ live ROI calculator
 3. MetricGrid — Interactive RevOps & Excel KPI dashboard
 
-Try them here: [PORTFOLIO_URL]
+Try them here: https://aminm1818-dev.github.io
 
 DM open for fixed-scope sprints (3–7 days).
 ```
@@ -39,7 +39,7 @@ Hey [Name], saw your post about [manual workflow / spreadsheet task].
 
 That's a clean fit for a small Python + n8n automation—usually saves 5–10 hrs/week with zero ongoing SaaS bloat.
 
-Here's a quick interactive demo I built showing a similar pipeline: [PORTFOLIO_URL]/demos/ai-automation/
+Here's a quick interactive demo I built showing a similar pipeline: https://aminm1818-dev.github.io/demos/ai-automation/
 
 Happy to send over a 3-bullet plan for how I'd automate yours if useful!
 ```
@@ -50,7 +50,7 @@ Hey [Name], checked out [product/site] — love the concept!
 
 One quick win: tightening the hero value prop + adding an interactive preview/ROI block could lift conversions without adding page bloat.
 
-Built something similar here: [PORTFOLIO_URL]/demos/saas-landing/
+Built something similar here: https://aminm1818-dev.github.io/demos/saas-landing/
 
 If you're open to a fast fixed-scope refresh (3–5 days), happy to share a couple ideas.
 ```
@@ -60,7 +60,7 @@ If you're open to a fast fixed-scope refresh (3–5 days), happy to share a coup
 Hey [Name], saw you're tracking [metrics/reports] manually in spreadsheets.
 
 I built a lightweight interactive dashboard demo (live filters, charts, Excel CSV export) that replaces weekly manual rollups:
-[PORTFOLIO_URL]/demos/data-dashboard/
+https://aminm1818-dev.github.io/demos/data-dashboard/
 
 Let me know if you'd like a custom version wired up to your data!
 ```
@@ -80,7 +80,7 @@ They need 1 reliable Python + n8n pipeline that:
 - Pushes hot leads straight to CRM/Slack
 
 Built an interactive simulator you can test in 30 seconds (Python + n8n JSON included):
-[PORTFOLIO_URL]/demos/ai-automation/
+https://aminm1818-dev.github.io/demos/ai-automation/
 
 What repetitive task is eating the most hours in your week?
 ```
@@ -95,7 +95,7 @@ I turned a typical RevOps spreadsheet into a fast, zero-dependency web dashboard
 - Searchable, sortable deals table
 - One-click CSV export back to Excel
 
-Live demo: [PORTFOLIO_URL]/demos/data-dashboard/
+Live demo: https://aminm1818-dev.github.io/demos/data-dashboard/
 
 DM me "DASH" if you want one built around your sheets.
 ```
