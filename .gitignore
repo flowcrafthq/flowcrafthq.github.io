@@ -1,0 +1,15 @@
+.DS_Store
+Thumbs.db
+desktop.ini
+node_modules/
+*.log
+.vscode/
+.idea/
+
+# Private local workspace files (never publish to GitHub)
+outreach/
+scripts/
+PROJECT_BRIEF.md
+HANDOFF.md
+assets/flowcraft-avatar.png
+assets/flowcraft-banner.png

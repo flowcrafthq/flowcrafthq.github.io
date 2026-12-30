@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="vi-bg" cx="50%" cy="32%" r="82%">
+      <stop offset="0%" stop-color="#140c29"/>
+      <stop offset="50%" stop-color="#090612"/>
+      <stop offset="100%" stop-color="#040405"/>
+    </radialGradient>
+    <radialGradient id="vi-bloom-1" cx="62%" cy="28%" r="46%">
+      <stop offset="0%" stop-color="#8b5cff" stop-opacity="0.44"/>
+      <stop offset="48%" stop-color="#6d28d9" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#040405" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vi-bloom-2" cx="22%" cy="66%" r="42%">
+      <stop offset="0%" stop-color="#c084fc" stop-opacity="0.26"/>
+      <stop offset="55%" stop-color="#4c1d95" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#040405" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="vi-silk-a" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6d28d9" stop-opacity="0"/>
+      <stop offset="32%" stop-color="#8b5cff" stop-opacity="0.38"/>
+      <stop offset="68%" stop-color="#d8b4fe" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#4c1d95" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="vi-silk-b" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#a855f7" stop-opacity="0"/>
+      <stop offset="45%" stop-color="#7c3aed" stop-opacity="0.32"/>
+      <stop offset="80%" stop-color="#38bdf8" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#6d28d9" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="vi-ring" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d8b4fe" stop-opacity="0.62"/>
+      <stop offset="50%" stop-color="#8b5cff" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#d8b4fe" stop-opacity="0.48"/>
+    </linearGradient>
+    <filter id="vi-blur-xl" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="58"/>
+    </filter>
+    <filter id="vi-blur-md" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+    <filter id="vi-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6" result="g"/>
+      <feMerge>
+        <feMergeNode in="g"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="vi-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.045"/>
+      </feComponentTransfer>
+    </filter>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#vi-bg)"/>
+  <rect width="1920" height="1080" fill="url(#vi-bloom-1)"/>
+  <rect width="1920" height="1080" fill="url(#vi-bloom-2)"/>
+
+  <!-- Silk-like neural aurora folds -->
+  <g filter="url(#vi-blur-xl)" opacity="0.92">
+    <path d="M-120,240 C380,40 720,520 1160,260 C1490,65 1740,210 2060,90 L2060,360 C1720,480 1440,340 1140,510 C680,770 360,280 -120,470 Z" fill="url(#vi-silk-a)"/>
+    <path d="M-100,820 C340,620 740,860 1200,560 C1560,320 1760,540 2080,420 L2080,680 C1740,800 1520,580 1180,820 C760,1040 340,840 -100,980 Z" fill="url(#vi-silk-b)"/>
+  </g>
+
+  <!-- Concentric orbital neural rings -->
+  <g fill="none" stroke="url(#vi-ring)" transform="translate(1140 410) rotate(-14)">
+    <ellipse cx="0" cy="0" rx="560" ry="200" stroke-width="1.4" opacity="0.62"/>
+    <ellipse cx="0" cy="0" rx="430" ry="148" stroke-width="1.1" opacity="0.44"/>
+    <ellipse cx="0" cy="0" rx="710" ry="265" stroke-width="0.9" opacity="0.28"/>
+    <ellipse cx="0" cy="0" rx="560" ry="200" stroke-width="3" filter="url(#vi-blur-md)" opacity="0.34"/>
+  </g>
+
+  <!-- Subtle starlight constellation nodes -->
+  <g filter="url(#vi-glow)">
+    <circle cx="640" cy="310" r="4" fill="#d8b4fe"/>
+    <circle cx="965" cy="242" r="3" fill="#c084fc"/>
+    <circle cx="1310" cy="212" r="4.8" fill="#8b5cff"/>
+    <circle cx="1528" cy="410" r="3.6" fill="#e9d5ff"/>
+    <circle cx="1015" cy="602" r="4" fill="#c084fc"/>
+    <circle cx="420" cy="685" r="2.8" fill="#d8b4fe" opacity="0.72"/>
+    <circle cx="1690" cy="180" r="2.5" fill="#e9d5ff" opacity="0.68"/>
+  </g>
+
+  <rect width="1920" height="1080" filter="url(#vi-grain)"/>
+</svg>
